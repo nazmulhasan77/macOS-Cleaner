@@ -11,7 +11,12 @@ Build and double-click **`macOS Cleaner.app`** in Finder (or run `open "macOS Cl
 Rebuild from Swift sources anytime:
 ```zsh
 ./build_app.sh
+# Or build a Universal Binary (Apple Silicon + Intel) with .zip & .dmg:
+./build_app.sh --universal --zip --dmg --version v1.0.0
 ```
+
+### Automated GitHub Releases
+Pushing a version tag (`git tag v1.0.0 && git push origin v1.0.0`) or triggering **Actions → Release macOS Cleaner → Run workflow** builds a Universal `macOS Cleaner.app`, `macOS-Cleaner.app.zip`, `macOS-Cleaner.dmg`, and `SHA256SUMS.txt` and publishes a GitHub Release with auto-generated release notes.
 
 ## Option B: CLI Script (`mac_clean.sh`)
 

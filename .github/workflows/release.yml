@@ -1,0 +1,70 @@
+name: Release macOS Cleaner
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Release tag (e.g. v1.0.0)'
+        required: true
+        default: 'v1.0.0'
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  build-and-release:
+    runs-on: macos-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Resolve release version
+        shell: zsh {0}
+        run: |
+          if [[ "${{ github.event_name }}" == "workflow_dispatch" ]]; then
+            TAG="${{ inputs.version }}"
+          else
+            TAG="${{ github.ref_name }}"
+          fi
+          echo "RELEASE_TAG=$TAG" >> "$GITHUB_ENV"
+
+      - name: Build Universal .app, .zip, and .dmg
+        shell: zsh {0}
+        run: |
+          chmod +x ./build_app.sh ./mac_clean.sh
+          ./build_app.sh --universal --zip --dmg --version "$RELEASE_TAG"
+
+      - name: Generate SHA256 checksums
+        shell: zsh {0}
+        run: |
+          shasum -a 256 macOS-Cleaner.dmg macOS-Cleaner.app.zip mac_clean.sh > SHA256SUMS.txt
+          cat SHA256SUMS.txt
+
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ env.RELEASE_TAG }}
+          name: "macOS Cleaner ${{ env.RELEASE_TAG }}"
+          generate_release_notes: true
+          body: |
+            ## Downloads (Universal Binary — Apple Silicon & Intel)
+            - **`macOS-Cleaner.dmg`** — Drag **macOS Cleaner.app** into **Applications**
+            - **`macOS-Cleaner.app.zip`** — Standalone zipped `.app` bundle
+            - **`mac_clean.sh`** — Standalone Zsh CLI (`--audit`, `--clean`, `--deep`)
+
+            > **First Launch (Ad-hoc Signed):** If macOS shows an *"unidentified developer"* prompt, **Right-click `macOS Cleaner.app` → Open**, or run:
+            > ```zsh
+            > xattr -cr "/Applications/macOS Cleaner.app"
+            > ```
+          files: |
+            macOS-Cleaner.dmg
+            macOS-Cleaner.app.zip
+            mac_clean.sh
+            SHA256SUMS.txt
