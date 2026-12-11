@@ -61,6 +61,8 @@ cat > "$CONTENTS_DIR/Info.plist" <<EOF
     <string>$APP_NAME</string>
     <key>CFBundleDisplayName</key>
     <string>$APP_NAME</string>
+    <key>CFBundleIconFile</key>
+    <string>AppIcon</string>
     <key>CFBundlePackageType</key>
     <string>APPL</string>
     <key>CFBundleShortVersionString</key>
@@ -106,7 +108,12 @@ else
   compile_arch "$HOST_ARCH" "$MACOS_DIR/$EXEC_NAME"
 fi
 
+if [[ -f "$ROOT_DIR/Assets/AppIcon.icns" ]]; then
+  cp "$ROOT_DIR/Assets/AppIcon.icns" "$RESOURCES_DIR/AppIcon.icns"
+fi
+
 codesign --force --deep --sign - "$APP_DIR" >/dev/null 2>&1 || true
+touch "$APP_DIR"
 echo "Built: $APP_DIR"
 file "$MACOS_DIR/$EXEC_NAME"
 
