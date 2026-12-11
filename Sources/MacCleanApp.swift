@@ -3,7 +3,7 @@ import SwiftUI
 @main
 struct MacCleanApp: App {
     var body: some Scene {
-        WindowGroup("MAC Clean — Storage Manager") {
+        WindowGroup("macOS Cleaner — Storage Manager") {
             ContentView()
         }
         .windowStyle(.titleBar)

@@ -2,8 +2,8 @@
 set -euo pipefail
 
 ROOT_DIR="$(cd "$(dirname "$0")" && pwd)"
-APP_NAME="MAC Clean"
-EXEC_NAME="MACClean"
+APP_NAME="macOS Cleaner"
+EXEC_NAME="macOSCleaner"
 APP_DIR="$ROOT_DIR/$APP_NAME.app"
 CONTENTS_DIR="$APP_DIR/Contents"
 MACOS_DIR="$CONTENTS_DIR/MacOS"
@@ -21,15 +21,15 @@ cat > "$CONTENTS_DIR/Info.plist" <<'EOF'
     <key>CFBundleDevelopmentRegion</key>
     <string>en</string>
     <key>CFBundleExecutable</key>
-    <string>MACClean</string>
+    <string>macOSCleaner</string>
     <key>CFBundleIdentifier</key>
-    <string>com.nazmul.macclean</string>
+    <string>com.nazmul.macos-cleaner</string>
     <key>CFBundleInfoDictionaryVersion</key>
     <string>6.0</string>
     <key>CFBundleName</key>
-    <string>MAC Clean</string>
+    <string>macOS Cleaner</string>
     <key>CFBundleDisplayName</key>
-    <string>MAC Clean</string>
+    <string>macOS Cleaner</string>
     <key>CFBundlePackageType</key>
     <string>APPL</string>
     <key>CFBundleShortVersionString</key>
@@ -41,11 +41,11 @@ cat > "$CONTENTS_DIR/Info.plist" <<'EOF'
     <key>NSHighResolutionCapable</key>
     <true/>
     <key>NSDesktopFolderUsageDescription</key>
-    <string>MAC Clean scans Desktop for large files, node_modules, and Python virtual environments.</string>
+    <string>macOS Cleaner scans Desktop for large files, node_modules, and Python virtual environments.</string>
     <key>NSDocumentsFolderUsageDescription</key>
-    <string>MAC Clean scans Documents for large files and project dependencies.</string>
+    <string>macOS Cleaner scans Documents for large files and project dependencies.</string>
     <key>NSDownloadsFolderUsageDescription</key>
-    <string>MAC Clean scans Downloads for large installers and archives.</string>
+    <string>macOS Cleaner scans Downloads for large installers and archives.</string>
 </dict>
 </plist>
 EOF

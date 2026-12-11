@@ -1,9 +1,9 @@
-# macOS-Cleaner — Disk Audit & Safe Cleanup (GUI App + CLI)
+# macOS Cleaner — Disk Audit & Safe Cleanup (GUI App + CLI)
 
-Includes both a **native macOS SwiftUI app (`MAC Clean.app`)** and a **CLI script (`mac_clean.sh`)** to inspect storage usage, see safety recommendations, check/uncheck items, and clean safely.
+Includes both a **native macOS SwiftUI app (`macOS Cleaner.app`)** and a **CLI script (`mac_clean.sh`)** to inspect storage usage, see safety recommendations, check/uncheck items, and clean safely.
 
-## Option A: Native GUI App (`MAC Clean.app`)
-Double-click **`MAC Clean.app`** in Finder (or run `open "MAC Clean.app"`):
+## Option A: Native GUI App (`macOS Cleaner.app`)
+Build and double-click **`macOS Cleaner.app`** in Finder (or run `open "macOS Cleaner.app"`):
 - **Storage Overview Bar**: Live Macintosh HD used/free breakdown by safety level.
 - **Recommendations & Filters**: Filter by **Safe to Clean** (green), **Optional / Review** (orange), **Important / Keep** (blue), or by category (`Browsers`, `Xcode & iOS`, `Android & Mobile`, `AI Models`, `VMs & Docker`, `Package Caches`, `Project Deps`, `Large Files`, `Applications`).
 - **Checkboxes & Safety Notes**: Check individual items or click **Select All Safe**, reveal any path in Finder, choose **Move to Trash** vs permanent delete, and confirm before cleaning.
@@ -17,7 +17,7 @@ Rebuild from Swift sources anytime:
 
 Make executable (already set):
 ```zsh
-chmod +x "/Users/nazmulhasan77/Desktop/MAC Clean/mac_clean.sh"
+chmod +x ./mac_clean.sh
 ```
 
 ### 1. Full Storage Breakdown (Read-Only)
