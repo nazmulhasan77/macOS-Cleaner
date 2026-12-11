@@ -2,6 +2,8 @@
 
 Includes both a **native macOS SwiftUI app (`macOS Cleaner.app`)** and a **CLI script (`mac_clean.sh`)** to inspect storage usage, see safety recommendations, check/uncheck items, and clean safely.
 
+![macOS Cleaner Screenshot](Assets/screenshot.png)
+
 ## Option A: Native GUI App (`macOS Cleaner.app`)
 Build and double-click **`macOS Cleaner.app`** in Finder (or run `open "macOS Cleaner.app"`):
 - **Storage Overview Bar**: Live Macintosh HD used/free breakdown by safety level.
