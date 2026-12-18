@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>macOS Cleaner — Disk audit &amp; safe cleanup for macOS</title>
+<meta name="description" content="A native macOS disk audit and cleanup tool. See exactly what is eating your disk, what is safe to remove and what you should keep — then clean only what you pick. SwiftUI app plus zsh CLI.">
+<meta name="theme-color" content="#f4f5f7">
+<meta property="og:type" content="website">
+<meta property="og:title" content="macOS Cleaner — Disk audit &amp; safe cleanup for macOS">
+<meta property="og:description" content="See what is eating your disk, what is safe to remove and what to keep. Then clean only what you pick.">
+<meta property="og:image" content="assets/screenshot.png">
+<meta property="og:url" content="https://nazmulhasan77.github.io/macOS-Cleaner/">
+<link rel="icon" href="assets/icon.png">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="nav" id="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="#top">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M20 6L9 17l-5-5"/>
+        </svg>
+      </span>
+      <span class="brand-name">macOS Cleaner</span>
+    </a>
+    <nav class="nav-links">
+      <a href="#features">Features</a>
+      <a href="#safety">Safety</a>
+      <a href="#cli">CLI</a>
+      <a href="#install">Install</a>
+    </nav>
+    <div class="nav-actions">
+      <a class="btn btn-ghost" href="https://github.com/nazmulhasan77/macOS-Cleaner" target="_blank" rel="noopener">
+        <svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+        GitHub
+      </a>
+      <a class="btn btn-primary" href="https://github.com/nazmulhasan77/macOS-Cleaner/releases/latest/download/macOS-Cleaner.dmg">Download</a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero">
+    <div class="wrap">
+      <div class="hero-copy reveal">
+        <span class="pill" id="version-pill">
+          <span class="dot"></span>
+          <span id="version-text">Latest release</span>
+          <span class="pill-sep">·</span>
+          <span>Free &amp; open source</span>
+        </span>
+        <h1>Reclaim your Mac&#39;s disk&nbsp;— <span class="grad">safely.</span></h1>
+        <p class="lede">
+          A native macOS disk audit and cleanup tool. It shows you exactly what is eating your
+          space, what is safe to remove and what you should keep — then removes
+          <strong>only what you pick</strong>.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary btn-lg" href="https://github.com/nazmulhasan77/macOS-Cleaner/releases/latest/download/macOS-Cleaner.dmg">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg>
+            Download for macOS
+          </a>
+          <a class="btn btn-outline btn-lg" href="#cli">See the CLI</a>
+        </div>
+        <p class="hero-meta" id="hero-meta">macOS 13+ &nbsp;·&nbsp; Universal binary (Apple Silicon + Intel) &nbsp;·&nbsp; SwiftUI app + zsh CLI</p>
+      </div>
+
+      <figure class="shot reveal">
+        <div class="shot-bar">
+          <span class="shot-dot"></span><span class="shot-dot"></span><span class="shot-dot"></span>
+          <span class="shot-title">macOS Cleaner</span>
+        </div>
+        <img src="assets/screenshot.png" width="1152" height="812"
+             alt="macOS Cleaner app showing a storage overview bar, safety filters in the sidebar, and a list of cache items with safety badges">
+      </figure>
+    </div>
+  </section>
+
+  <section class="section" id="safety">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <h2>Nothing is deleted until you say so</h2>
+        <p>Every item is classified before it ever reaches the list. The scanner only ever <em>reads</em> — removal happens solely for items you tick.</p>
+      </div>
+      <div class="tiers">
+        <article class="tier tier-safe reveal">
+          <h3><span class="tier-dot"></span>Safe to Clean</h3>
+          <p>Caches that rebuild themselves automatically. Browser caches, package-manager caches, build output, simulator data.</p>
+        </article>
+        <article class="tier tier-optional reveal">
+          <h3><span class="tier-dot"></span>Optional / Review</h3>
+          <p>Reclaimable, but you may want to look first. Virtual machines, model downloads, Android AVDs, Trash.</p>
+        </article>
+        <article class="tier tier-keep reveal">
+          <h3><span class="tier-dot"></span>Important / Keep</h3>
+          <p>Never auto-selected and never touched. Bookmarks, passwords, logins, extensions, documents.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="features">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <h2>Where the space actually goes</h2>
+        <p>Full scan passes cover the places macOS quietly fills up.</p>
+      </div>
+      <div class="cards">
+        <article class="card reveal">
+          <span class="card-icon">🌐</span>
+          <h3>Browser caches</h3>
+          <p>Chrome browser, updater and IndexedDB caches. Bookmarks, passwords, cookies and history stay untouched.</p>
+        </article>
+        <article class="card reveal">
+          <span class="card-icon">🍎</span>
+          <h3>Xcode &amp; iOS</h3>
+          <p>Unavailable iOS Simulators, <code>DerivedData</code>, iOS DeviceSupport and Xcode caches — often many gigabytes.</p>
+        </article>
+        <article class="card reveal">
+          <span class="card-icon">📦</span>
+          <h3>Dev &amp; package caches</h3>
+          <p>npm, Gradle, Dart <code>pub-cache</code>, HuggingFace, pip, uv, n8n and Homebrew download caches.</p>
+        </article>
+        <article class="card reveal">
+          <span class="card-icon">🤖</span>
+          <h3>AI models &amp; VMs</h3>
+          <p>LM Studio models, UTM virtual machines and unused Docker images and volumes — usually the largest items.</p>
+        </article>
+        <article class="card reveal">
+          <span class="card-icon">📁</span>
+          <h3>Projects &amp; large files</h3>
+          <p>Stale <code>node_modules</code> and <code>.venv</code> folders, plus any single file over 100&nbsp;MB you can review in Finder.</p>
+        </article>
+        <article class="card reveal">
+          <span class="card-icon">🗑️</span>
+          <h3>Android &amp; Trash</h3>
+          <p>Android AVD snapshots and NDK, user logs, and <code>~/.Trash</code> — with an option to move removals to the Trash instead of deleting outright.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="cli">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <h2>Prefer the terminal?</h2>
+        <p>The same engine ships as a single zsh script — no install, no dependencies.</p>
+      </div>
+      <div class="code-card reveal">
+        <div class="code-head">
+          <span class="code-file">mac_clean.sh</span>
+          <a class="code-dl" href="https://github.com/nazmulhasan77/macOS-Cleaner/releases/latest/download/mac_clean.sh">Download script</a>
+        </div>
+        <div class="code-row">
+          <code id="cmd-audit">./mac_clean.sh --audit</code>
+          <button class="copy" data-copy="./mac_clean.sh --audit" aria-label="Copy command">Copy</button>
+        </div>
+        <p class="code-note">Show APFS usage and a cache/home breakdown — read only.</p>
+        <div class="code-row">
+          <code id="cmd-dry">./mac_clean.sh --clean --dry-run</code>
+          <button class="copy" data-copy="./mac_clean.sh --clean --dry-run" aria-label="Copy command">Copy</button>
+        </div>
+        <p class="code-note">Preview exactly what would be removed.</p>
+        <div class="code-row">
+          <code id="cmd-run">./mac_clean.sh --clean --yes</code>
+          <button class="copy" data-copy="./mac_clean.sh --clean --yes" aria-label="Copy command">Copy</button>
+        </div>
+        <p class="code-note">Clean the safe tier. Add <code>--deep</code> to prompt for the <em>Optional / Review</em> tier, or <code>--include-sudo</code> for <code>/Library</code> app caches.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="install">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <h2>Install in a minute</h2>
+        <p>A signed-for-nothing, self-contained app — drag it in and go.</p>
+      </div>
+      <ol class="steps">
+        <li class="reveal">
+          <h3>Download the disk image</h3>
+          <p>Grab <code>macOS-Cleaner.dmg</code> (or the <code>.app.zip</code>) from the <a href="https://github.com/nazmulhasan77/macOS-Cleaner/releases/latest" target="_blank" rel="noopener">latest release</a>.</p>
+        </li>
+        <li class="reveal">
+          <h3>Drag it to Applications</h3>
+          <p>Open the <code>.dmg</code> and drag <strong>macOS Cleaner.app</strong> into your Applications folder.</p>
+        </li>
+        <li class="reveal">
+          <h3>Clear the Gatekeeper prompt</h3>
+          <p>The build is unsigned, so macOS may block it. Right-click the app → <strong>Open</strong>, or allow it under <em>System Settings → Privacy &amp; Security → Open Anyway</em>.</p>
+        </li>
+        <li class="reveal">
+          <h3>Pick and clean</h3>
+          <p>Review the list, tick what you want gone, then hit <strong>Clean Selected</strong>.</p>
+        </li>
+      </ol>
+      <aside class="note reveal">
+        <strong>Seeing “Operation not permitted”?</strong>
+        <span>Some folders (Documents, Downloads, <code>~/.Trash</code>) are TCC-protected. Grant <strong>Full Disk Access</strong> to the app in <em>System Settings → Privacy &amp; Security</em> to include them.</span>
+      </aside>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-inner">
+    <div>
+      <p class="footer-title">macOS Cleaner</p>
+      <p class="footer-note">A native SwiftUI companion to the Windows Cleaner project. Free and open source, MIT-style use.</p>
+    </div>
+    <nav class="footer-links">
+      <a href="https://github.com/nazmulhasan77/macOS-Cleaner" target="_blank" rel="noopener">Repository</a>
+      <a href="https://github.com/nazmulhasan77/macOS-Cleaner/releases" target="_blank" rel="noopener">Releases</a>
+      <a href="https://github.com/nazmulhasan77/macOS-Cleaner/issues" target="_blank" rel="noopener">Issues</a>
+    </nav>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
